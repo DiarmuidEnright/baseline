@@ -1,0 +1,158 @@
+{
+  "lastHash": "0ec4cae1fb9736dab37a6adfc8ea27be024760cedefc73e15742d5aded386e11",
+  "lastPushedAt": "2026-05-02T13:22:33.000Z",
+  "files": [
+    {
+      "relativePath": ".claude/settings.local.json",
+      "hash": "33db63a67670f330"
+    },
+    {
+      "relativePath": "QUICKSTART.md",
+      "hash": "587b1ccc602bf101"
+    },
+    {
+      "relativePath": "README.md",
+      "hash": "ab3de41a16b4a788"
+    },
+    {
+      "relativePath": "env.example",
+      "hash": "52b0d24e562573b9"
+    },
+    {
+      "relativePath": "frontend/app/analysis/[id]/page.tsx",
+      "hash": "6ef51c0e873abaeb"
+    },
+    {
+      "relativePath": "frontend/app/api/publish/route.ts",
+      "hash": "7e58a28e49b8b46b"
+    },
+    {
+      "relativePath": "frontend/app/globals.css",
+      "hash": "cc1a7ad0d019ddb1"
+    },
+    {
+      "relativePath": "frontend/app/layout.tsx",
+      "hash": "d840b774ef2d868a"
+    },
+    {
+      "relativePath": "frontend/app/page.tsx",
+      "hash": "9f5b8d5b6e30ca1b"
+    },
+    {
+      "relativePath": "frontend/components/Charts.tsx",
+      "hash": "6b23e0bdfe634b07"
+    },
+    {
+      "relativePath": "frontend/lib/types.ts",
+      "hash": "732073b066d27391"
+    },
+    {
+      "relativePath": "frontend/next.config.mjs",
+      "hash": "7378473489712cc5"
+    },
+    {
+      "relativePath": "frontend/package.json",
+      "hash": "37c037a75985f3e4"
+    },
+    {
+      "relativePath": "frontend/postcss.config.mjs",
+      "hash": "367fbca6f16a7831"
+    },
+    {
+      "relativePath": "frontend/tailwind.config.ts",
+      "hash": "873c628bb474a883"
+    },
+    {
+      "relativePath": "frontend/tsconfig.json",
+      "hash": "1519b3e409b00594"
+    },
+    {
+      "relativePath": "lua.skill.yaml",
+      "hash": "30a7fad66ef511c3"
+    },
+    {
+      "relativePath": "package.json",
+      "hash": "f9bf0f7c27e4bd04"
+    },
+    {
+      "relativePath": "src/index.ts",
+      "hash": "7d25c189843995b7"
+    },
+    {
+      "relativePath": "src/preprocessors/file-to-text.preprocessor.ts",
+      "hash": "9dd87cc308a4d4bf"
+    },
+    {
+      "relativePath": "src/skills/analysis.skill.ts",
+      "hash": "8b5090df24cc6537"
+    },
+    {
+      "relativePath": "src/skills/data-cleaning.skill.ts",
+      "hash": "c036e4eede8ba6cb"
+    },
+    {
+      "relativePath": "src/skills/tools/AggregateDataTool.ts",
+      "hash": "bdd68506888bca54"
+    },
+    {
+      "relativePath": "src/skills/tools/CleanCSVTool.ts",
+      "hash": "b7f7a5b87bb1cccc"
+    },
+    {
+      "relativePath": "src/skills/tools/CleanJSONTool.ts",
+      "hash": "0eeac4d93305acf6"
+    },
+    {
+      "relativePath": "src/skills/tools/DescribeDataTool.ts",
+      "hash": "20309e06c8c35762"
+    },
+    {
+      "relativePath": "src/skills/tools/FetchAndCleanTool.ts",
+      "hash": "64cb2018bfd81001"
+    },
+    {
+      "relativePath": "src/skills/tools/FilterRowsTool.ts",
+      "hash": "c2bd28d9e599afd7"
+    },
+    {
+      "relativePath": "src/skills/tools/FlattenJSONTool.ts",
+      "hash": "a420b6836b15d115"
+    },
+    {
+      "relativePath": "src/skills/tools/NormalizeFieldsTool.ts",
+      "hash": "6a5c51d8041d34f5"
+    },
+    {
+      "relativePath": "src/skills/tools/PublishReportTool.ts",
+      "hash": "085c60cdbbcc7218"
+    },
+    {
+      "relativePath": "src/skills/utils/analyser.ts",
+      "hash": "cbabf10003603b75"
+    },
+    {
+      "relativePath": "src/skills/utils/csvParser.ts",
+      "hash": "102b4c681169dad4"
+    },
+    {
+      "relativePath": "src/skills/utils/fileParser.ts",
+      "hash": "dfd8da07110e16f9"
+    },
+    {
+      "relativePath": "src/skills/utils/publisher.ts",
+      "hash": "2249cbd6d488d984"
+    },
+    {
+      "relativePath": "src/test-formats.ts",
+      "hash": "a701d60b57423671"
+    },
+    {
+      "relativePath": "src/test.ts",
+      "hash": "3914c3988e6c6679"
+    },
+    {
+      "relativePath": "tsconfig.json",
+      "hash": "748d6fffca1cc9ce"
+    }
+  ]
+}

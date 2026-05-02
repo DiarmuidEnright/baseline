@@ -1,0 +1,37 @@
+{
+  "name": "lua-skill",
+  "version": "1.0.1-beta.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.92.0",
+    "@pinecone-database/pinecone": "^6.1.2",
+    "@types/inquirer": "^9.0.9",
+    "@types/js-yaml": "^4.0.9",
+    "@vercel/blob": "^2.3.3",
+    "axios": "^1.6.0",
+    "fast-xml-parser": "^5.7.2",
+    "inquirer": "^12.9.6",
+    "js-yaml": "^4.1.0",
+    "lua-cli": "^3.13.0",
+    "openai": "^5.23.0",
+    "stripe": "^17.5.0",
+    "uuid": "^13.0.0",
+    "xlsx": "^0.18.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,21 @@
+agent:
+  agentId: baseAgent_agent_1777720627903_8a1ydu7ac
+  orgId: fbece4cb-1854-451a-9746-1754499246d7
+skills:
+  - name: data-cleaning
+    skillId: 2a1712b3-fed9-4cb2-bc91-b6e5162c3446
+    version: 1.0.10
+  - name: data-analysis
+    skillId: 49303609-e291-4ca2-a40e-8126306f6195
+    version: 1.0.1
+webhooks: []
+jobs: []
+preprocessors:
+  - name: file-to-text
+    preprocessorId: preprocessor_d3c80725-6368-4bdd-87f5-0f534a57b3a0
+    version: 2.2.7
+postprocessors: []
+mcpServers: []
+backup:
+  lastHash: 0ec4cae1fb9736dab37a6adfc8ea27be024760cedefc73e15742d5aded386e11
+  lastPushedAt: '2026-05-02T13:22:32.998Z'

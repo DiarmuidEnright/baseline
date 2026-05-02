@@ -1,0 +1,3 @@
+dist-v2/
+.vercel
+.env*.local

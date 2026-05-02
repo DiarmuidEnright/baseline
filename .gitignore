@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-v2/
+.env
+.env.*
+!.env.example
+frontend/.next/
+frontend/node_modules/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+.claude/
+*.log
