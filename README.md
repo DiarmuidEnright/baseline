@@ -1,141 +1,60 @@
-# 🤖 Lua AI Agent
+# File Analysis Agent
 
-Welcome to your Lua AI Agent! This is a minimal project ready for you to build your custom agent.
+A lua.ai agent that accepts file uploads (CSV, JSON, Excel, XML, etc.), converts them to an in-memory SQL database, translates the user's natural language question into SQL using Claude, executes the query, and publishes an interactive analysis dashboard to Vercel — returning the link and key insights to the user on WhatsApp.
 
-## 🚀 Quick Start
+## How it works
+
+1. User uploads a file and asks a question (e.g. "top 5 products per region")
+2. The preprocessor detects the CDN file URL and downloads it
+3. The file is parsed and loaded into an in-memory SQL table
+4. Claude (`claude-haiku-4-5-20251001`) converts the question into a SQL query
+5. The query is executed and results are post-processed (top-N per partition if applicable)
+6. Statistical analysis and a chart spec are generated from the results
+7. The analysis is published to Vercel Blob and a dashboard URL is returned
+
+## Project structure
+
+```
+src/
+  preprocessors/
+    file-to-text.preprocessor.ts   # Main pipeline orchestration
+  skills/
+    utils/
+      analyser.ts                  # Statistical analysis + chart spec generation
+      database.ts                  # Zero-dependency in-memory SQL executor
+      fileParser.ts                # CSV, JSON, XLSX, XML parser
+      publisher.ts                 # Posts analysis JSON to Vercel
+      textToSQL.ts                 # Natural language → SQL via Claude API
+
+frontend/
+  app/
+    analysis/[id]/page.tsx         # Analysis dashboard (Next.js App Router)
+    api/publish/route.ts           # Stores analysis JSON to Vercel Blob
+  components/
+    Charts.tsx                     # Recharts: partition_bar, ranked_bar
+  lib/
+    types.ts                       # Shared TypeScript interfaces
+```
+
+## Supported file formats
+
+CSV, TSV, JSON, JSONL, NDJSON, XLSX, XLS, ODS, XML
+
+## Environment variables
+
+| Variable | Description |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude API key for SQL generation |
+| `VERCEL_FRONTEND_URL` | Base URL of the deployed frontend |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token (set in frontend environment) |
+| `NEXT_PUBLIC_BASE_URL` | Public URL used to build analysis links |
+
+## Deploy
 
 ```bash
-# 1. Test your agent (sandbox mode)
-lua chat
+# Deploy the agent preprocessor
+npx lua push preprocessor --name file-to-text --force --auto-deploy
 
-# 2. Create your first tool
-# See "Creating Your First Tool" below
-
-# 3. Deploy to production
-lua push all --force --auto-deploy
+# Deploy the frontend
+cd frontend && npx vercel --prod
 ```
-
-## 📁 Project Structure
-
-```
-your-project/
-├── src/
-│   └── index.ts          # Your agent configuration
-├── lua.skill.yaml        # State manifest (IDs + versions only; auto-managed)
-├── package.json          # Dependencies
-└── tsconfig.json         # TypeScript config
-```
-
-## 🛠️ Creating Your First Tool
-
-### 1. Create the tool file
-
-```bash
-mkdir -p src/skills/tools
-```
-
-Create `src/skills/tools/GreetingTool.ts`:
-
-```typescript
-import { LuaTool } from "lua-cli";
-import { z } from "zod";
-
-export default class GreetingTool implements LuaTool {
-    name = "greet_user";
-    description = "Generate a personalized greeting";
-    
-    inputSchema = z.object({
-        name: z.string().describe("The name of the person to greet")
-    });
-
-    async execute(input: z.infer<typeof this.inputSchema>) {
-        return { 
-            greeting: `Hello, ${input.name}! How can I help you today?` 
-        };
-    }
-}
-```
-
-### 2. Create a skill to group your tools
-
-Create `src/skills/greeting.skill.ts`:
-
-```typescript
-import { LuaSkill } from "lua-cli";
-import GreetingTool from "./tools/GreetingTool";
-
-const greetingSkill = new LuaSkill({
-    name: "greeting-skill",
-    description: "Tools for greeting users",
-    context: "Use these tools when the user wants to be greeted",
-    tools: [new GreetingTool()],
-});
-
-export default greetingSkill;
-```
-
-### 3. Add the skill to your agent
-
-Update `src/index.ts`:
-
-```typescript
-import { LuaAgent } from "lua-cli";
-import greetingSkill from "./skills/greeting.skill";
-
-const agent = new LuaAgent({
-    name: `My Agent`,
-    persona: `You are a friendly assistant.`,
-    skills: [greetingSkill],
-});
-```
-
-### 4. Test it!
-
-```bash
-lua test      # Test the tool directly
-lua chat      # Chat with your agent
-```
-
-## 📖 Essential Commands
-
-| Command | Purpose |
-|---------|---------|
-| `lua test` | Test individual tools interactively |
-| `lua chat` | Interactive chat with your agent |
-| `lua compile` | Compile your code |
-| `lua push` | Upload to server |
-| `lua deploy` | Deploy to production |
-| `lua logs` | View execution logs |
-
-## 🎯 Want Examples?
-
-Initialize a new project with example code:
-
-```bash
-mkdir my-project-with-examples && cd my-project-with-examples
-lua init --with-examples
-```
-
-This includes:
-- ✅ 30+ example tools
-- ✅ Example webhooks (HTTP endpoints)
-- ✅ Example scheduled jobs
-- ✅ Example pre/post processors
-- ✅ Working e-commerce flow (products, baskets, orders)
-
-## 📚 Learn More
-
-- **Documentation:** https://docs.heylua.ai
-- **Examples:** https://docs.heylua.ai/examples
-- **API Reference:** https://docs.heylua.ai/api
-
-## 💡 Tips
-
-1. **Use Zod schemas** - They provide type safety and help the AI understand your tool inputs
-2. **Write clear descriptions** - The AI reads these to decide when to use your tools
-3. **Test in sandbox first** - Use `lua chat` with sandbox mode before deploying
-4. **Keep tools focused** - Each tool should do one thing well
-
----
-
-*Built with [Lua CLI](https://www.npmjs.com/package/lua-cli)*
